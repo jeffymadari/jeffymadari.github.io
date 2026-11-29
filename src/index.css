@@ -1,0 +1,95 @@
+@import 'tailwindcss';
+@import './diagram.css';
+
+@font-face {
+  font-family: 'Archivo';
+  src: url('./assets/archivo-var.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --color-bg: #0b1424;
+  --color-bg-2: #0e192c;
+  --color-card: #111d31;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-ink: #e9eef5;
+  --color-muted: #97a6b9;
+  --color-teal: #2bb3bc;
+  --color-teal-ink: #6fd3d9;
+  --color-amber: #e0a53e;
+  --color-peri: #8b9bf0;
+}
+
+/* Variables the carried-over diagram styles read */
+:root {
+  --paper: #0b1424;
+  --paper-2: #0e192c;
+  --surface: #111d31;
+  --ink: #e9eef5;
+  --slate: #97a6b9;
+  --rule: #26364f;
+  --flow: #2bb3bc;
+  --flow-ink: #6fd3d9;
+  --flow-soft: #123a44;
+  --gate: #e0a53e;
+  --gate-ink: #f0c27a;
+  --gate-soft: #3a2c14;
+  --ds: #8b9bf0;
+  --ds-soft: #1f2752;
+  --font: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; background: var(--color-bg); }
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-variation-settings: 'wdth' 100;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: rgb(43 179 188 / 0.35); }
+:focus-visible { outline: 2px solid var(--color-amber); outline-offset: 3px; border-radius: 4px; }
+
+/* Wide display cut of Archivo for headings */
+.wide { font-variation-settings: 'wdth' 125; }
+.semiwide { font-variation-settings: 'wdth' 112; }
+
+/* A faint grain of light behind the hero, no images needed */
+.glow {
+  background:
+    radial-gradient(60rem 40rem at 78% 10%, rgb(43 179 188 / 0.10), transparent 60%),
+    radial-gradient(40rem 30rem at 10% 90%, rgb(139 155 240 / 0.07), transparent 60%);
+}
+
+.mini svg { display: block; width: 100%; height: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .m-flow, .m-pulse, .m-hl { display: none; }
+}
+
+/* B: a slow highlight sweeping across the name */
+.shimmer {
+  background: linear-gradient(110deg, #e9eef5 35%, #ffffff 45%, #9fe6ea 50%, #e9eef5 58%) 0 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 5.5s ease-in-out 1.6s infinite;
+}
+.shimmer > span { color: transparent; }
+.shimmer-teal {
+  background-image: linear-gradient(110deg, #2bb3bc 35%, #8ae6eb 45%, #e9fbfc 50%, #2bb3bc 60%);
+}
+@keyframes shimmer {
+  0% { background-position: 100% 0; }
+  60%, 100% { background-position: -50% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer { animation: none; }
+}
