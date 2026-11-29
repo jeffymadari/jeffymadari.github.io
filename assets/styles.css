@@ -352,3 +352,18 @@ body { background: var(--paper); }
   font-size: clamp(1.6rem, 3.4vw, 2.5rem); font-weight: 650; font-variation-settings: "wdth" 115;
   line-height: 1.2; letter-spacing: -0.015em; color: var(--ink);
 }
+
+/* animated mini diagrams (distributed systems) */
+.m-flow circle { fill: var(--gate); }
+.m-pulse { fill: none; stroke: var(--gate); stroke-width: 3; stroke-opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .m-flow, .m-pulse { display: none; }
+}
+.m-flow circle.ok { fill: var(--flow); }
+.m-hl { fill: none; stroke: var(--gate); stroke-width: 2.5; stroke-opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .m-hl { display: none; }
+}
+.m-track { stroke: var(--rule); stroke-width: 4; stroke-linecap: round; }
+.m-progress { stroke: var(--flow); stroke-width: 4; stroke-linecap: round; }
+.m-node { fill: var(--flow); stroke: var(--flow); stroke-width: 2.5; }

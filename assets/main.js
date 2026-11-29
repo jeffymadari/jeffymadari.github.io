@@ -34,6 +34,11 @@
     });
   }
 
+  // Respect reduced motion: strip the diagram animations so each sketch shows its final, static state.
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.mini animate, .mini animateMotion').forEach(function (a) { a.remove(); });
+  }
+
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 })();
