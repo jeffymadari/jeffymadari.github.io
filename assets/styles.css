@@ -383,3 +383,5 @@ body { background: var(--paper); }
 
 .hl-line { display: inline-block; white-space: nowrap; }
 @media (max-width: 380px) { .hl-line { white-space: normal; display: inline; } }
+.portrait { background: #000; }
+.portrait img { display: block; }
