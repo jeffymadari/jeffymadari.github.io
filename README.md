@@ -1,21 +1,22 @@
 # jeffymadari.github.io
 
-Personal portfolio of Jeffy Madari, Enterprise & AI Architect. Plain HTML, CSS and JavaScript with no build step, so it runs on GitHub Pages as-is.
+Personal portfolio of Jeffy Madari, Enterprise, Cloud & AI Architect.
 
-## Structure
-- `index.html`: all page content
-- `assets/styles.css`: styles (palette and type scale at the top)
-- `assets/main.js`: case-study filter
-- `assets/fonts/`: self-hosted Archivo variable font (SIL Open Font License)
-- `.nojekyll`: tells GitHub Pages to serve files as-is
+## What is where
+- `/` — **v2, the live site.** Dark, minimal React + Motion (Framer Motion) build with the Aurora hero. These files are the production build output (`index.html`, `assets/`, `favicon.svg`).
+- `/v1/` — the previous static HTML/CSS/JS site, kept for reference. Marked `noindex` so search engines only list the main site.
+- `/v2/` — redirects to `/` (it was the preview address).
 
-## Deploy on GitHub Pages
-1. Create a public repository named `<your-github-username>.github.io`.
-2. Upload every file in this folder to the root of the repository (keep the `assets` folder).
-3. In the repository, open **Settings → Pages**. Under **Build and deployment**, set **Source** to *Deploy from a branch*, choose `main` and `/ (root)`, then save.
-4. After a minute or two the site is live at `https://<your-github-username>.github.io`.
+## Source code for v2
+The root holds built files only. The React source (Vite + Tailwind + Motion) lives on the `source` branch of this repository.
 
-To use a custom domain later, add it under **Settings → Pages → Custom domain** and point your DNS at GitHub Pages.
+To update the site:
+```bash
+git checkout source
+npm install
+npm run dev      # edit and preview at http://localhost:5173
+npm run build    # writes the production files to dist/
+```
+Then copy the contents of `dist/` to the root of the `main` branch and push. GitHub Pages republishes within a minute or two.
 
-## Editing
-Change text directly in `index.html`. Each case study is a `<details class="case">` block; its `data-tags` attribute (`ea`, `ai`, `ds`, `gov`) controls which filters show it.
+All site text lives in `src/data/content.ts` on the `source` branch.
