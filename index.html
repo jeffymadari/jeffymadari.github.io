@@ -171,29 +171,50 @@
           <article class="card" data-tags="ai ds">
             <p class="card-meta"><span class="domain domain-ai">AI systems</span><span>Optum, in development</span></p>
             <h3 class="card-title">AI chart extraction service</h3>
-            <p class="card-desc">OCR, <strong>vector-based RAG</strong> and LLM integration, built as a throughput-first pipeline with guardrails and <strong>measured retrieval quality</strong>.</p>
+            <p class="card-desc">OCR, <strong>vector-based RAG</strong> and LLM integration, built as a throughput-first pipeline with <strong>input and output guardrails</strong> around the LLM, evaluation and a <strong>feedback loop</strong> that tunes retrieval, and <strong>observability and security</strong> across every stage.</p>
             <ul class="metrics">
               <li><strong>~200K</strong><span>charts a day, design capacity</span></li>
               <li><strong>3</strong><span>quality measures: precision, recall, groundedness</span></li>
             </ul>
             <figure class="mini">
-              <svg viewBox="0 0 320 110" role="img" aria-label="Animated pipeline: charts go through OCR, a vector index and an LLM, then guardrails, producing structured data">
-                <g class="m-box"><rect x="4" y="40" width="50" height="30" rx="3"/><rect x="66" y="40" width="50" height="30" rx="3"/><rect x="128" y="40" width="58" height="30" rx="3"/><rect x="198" y="40" width="50" height="30" rx="3"/></g>
-                <g class="m-box m-gate"><rect x="260" y="40" width="56" height="30" rx="3"/></g>
-                <g class="m-t"><text x="29" y="59">Charts</text><text x="91" y="59">OCR</text><text x="157" y="59">Vectors</text><text x="223" y="59">LLM</text><text x="288" y="59">Guardrail</text></g>
-                <g class="m-line"><path d="M54 55 H66"/><path d="M116 55 H128"/><path d="M186 55 H198"/><path d="M248 55 H260"/></g>
-                <text class="m-cap" x="160" y="94" text-anchor="middle">Evaluated on precision, recall and groundedness</text>
+              <svg viewBox="0 0 320 134" role="img" aria-label="Animated pipeline: charts go through OCR and a vector index, an input guardrail, the LLM, an output guardrail, evaluation and feedback, which loops back to improve retrieval. Observability and security run underneath every stage.">
+                <g class="m-line"><path d="M76 25.0 H84"/><path d="M156 25.0 H164"/><path d="M236 25.0 H244"/><path d="M280.0 42 V58"/><path d="M244 75.0 H236"/><path d="M164 75.0 H156"/><path d="M84 75.0 H76"/></g>
+                <path class="m-loop" d="M40.0 58 V50 H200.0 V42"/><path class="m-loop-head" d="M196.0 48 L200.0 42 L204.0 48"/>
+                <g class="m-box"><rect x="4" y="8" width="72" height="34" rx="3"/></g>
+                <text class="m-t" x="40.0" y="29.0">Charts</text>
+                <g class="m-box"><rect x="84" y="8" width="72" height="34" rx="3"/></g>
+                <text class="m-t" x="120.0" y="29.0">OCR</text>
+                <g class="m-box"><rect x="164" y="8" width="72" height="34" rx="3"/></g>
+                <text class="m-t" x="200.0" y="29.0">Vectors</text>
+                <g class="m-box m-gate"><rect x="244" y="8" width="72" height="34" rx="3"/></g>
+                <text class="m-t m-t-2" x="280.0" y="22">Input</text><text class="m-t m-t-2" x="280.0" y="34">guardrail</text>
+                <g class="m-box m-accent"><rect x="244" y="58" width="72" height="34" rx="3"/></g>
+                <text class="m-t m-t-inv" x="280.0" y="79.0">LLM</text>
+                <g class="m-box m-gate"><rect x="164" y="58" width="72" height="34" rx="3"/></g>
+                <text class="m-t m-t-2" x="200.0" y="72">Output</text><text class="m-t m-t-2" x="200.0" y="84">guardrail</text>
+                <g class="m-box"><rect x="84" y="58" width="72" height="34" rx="3"/></g>
+                <text class="m-t" x="120.0" y="79.0">Evaluation</text>
+                <g class="m-box m-fb"><rect x="4" y="58" width="72" height="34" rx="3"/></g>
+                <text class="m-t" x="40.0" y="79.0">Feedback</text>
+                <g class="m-layer"><rect x="4" y="106" width="154" height="24" rx="3"/></g>
+                <g class="m-layer m-layer-sec"><rect x="162" y="106" width="154" height="24" rx="3"/></g>
+                <g class="m-t m-layer-t"><text x="81" y="122">Observability</text><text x="239" y="122">Security</text></g>
                 <g class="m-flow" aria-hidden="true">
-                <rect class="m-hl" x="2" y="38" width="54" height="34" rx="4"><animate attributeName="stroke-opacity" dur="4.5s" begin="0s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;0.009;0.020;0.090;1"/></rect>
-                <rect class="m-hl" x="64" y="38" width="54" height="34" rx="4"><animate attributeName="stroke-opacity" dur="4.5s" begin="0s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;0.167;0.178;0.248;1"/></rect>
-                <rect class="m-hl" x="126" y="38" width="62" height="34" rx="4"><animate attributeName="stroke-opacity" dur="4.5s" begin="0s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;0.345;0.356;0.426;1"/></rect>
-                <rect class="m-hl" x="196" y="38" width="54" height="34" rx="4"><animate attributeName="stroke-opacity" dur="4.5s" begin="0s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;0.523;0.534;0.604;1"/></rect>
-                <rect class="m-hl" x="258" y="38" width="60" height="34" rx="4"><animate attributeName="stroke-opacity" dur="4.5s" begin="0s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;0.699;0.710;0.780;1"/></rect>
-                <circle r="4" opacity="0"><animateMotion dur="4.5s" begin="0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.7;1" path="M29 55 H288"/><animate attributeName="opacity" dur="4.5s" begin="0s" repeatCount="indefinite" calcMode="discrete" values="1;0" keyTimes="0;0.72"/></circle>
+                <rect class="m-hl" x="2" y="6" width="76" height="38" rx="4"><animate attributeName="stroke-opacity" dur="6s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;0.009;0.020;0.080;1"/></rect>
+                <rect class="m-hl" x="82" y="6" width="76" height="38" rx="4"><animate attributeName="stroke-opacity" dur="6s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;0.105;0.116;0.176;1"/></rect>
+                <rect class="m-hl" x="162" y="6" width="76" height="38" rx="4"><animate attributeName="stroke-opacity" dur="6s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;0.210;0.221;0.281;1"/></rect>
+                <rect class="m-hl" x="242" y="6" width="76" height="38" rx="4"><animate attributeName="stroke-opacity" dur="6s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;0.316;0.327;0.387;1"/></rect>
+                <rect class="m-hl" x="242" y="56" width="76" height="38" rx="4"><animate attributeName="stroke-opacity" dur="6s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;0.382;0.393;0.453;1"/></rect>
+                <rect class="m-hl" x="162" y="56" width="76" height="38" rx="4"><animate attributeName="stroke-opacity" dur="6s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;0.488;0.499;0.559;1"/></rect>
+                <rect class="m-hl" x="82" y="56" width="76" height="38" rx="4"><animate attributeName="stroke-opacity" dur="6s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;0.593;0.604;0.664;1"/></rect>
+                <rect class="m-hl" x="2" y="56" width="76" height="38" rx="4"><animate attributeName="stroke-opacity" dur="6s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;0.699;0.710;0.770;1"/></rect>
+                <circle r="4" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.7;1" path="M40.0 25.0 H280.0 V75.0 H40.0"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" values="1;0" keyTimes="0;0.71"/></circle>
+                <circle r="4" opacity="0" class="ok"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.72;0.93;1" path="M40.0 58 V50 H200.0 V42"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.72;0.94"/></circle>
+                <rect class="m-hl m-hl-soft" x="2" y="104" width="316" height="28" rx="5"><animate attributeName="stroke-opacity" dur="6s" repeatCount="indefinite" values="0;.55;.55;0;0" keyTimes="0;0.05;0.70;0.76;1"/></rect>
                 </g>
-              </svg>
+                </svg>
             </figure>
-            <ul class="tags"><li>Azure Document Intelligence</li><li>Vector search</li><li>LLM</li><li>Guardrails</li></ul>
+            <ul class="tags"><li>Azure Document Intelligence</li><li>Vector search</li><li>LLM</li><li>Input &amp; output guardrails</li><li>Evaluation</li><li>Observability</li><li>Security</li></ul>
           </article>
 
           <!-- 3 Spec Kit -->
